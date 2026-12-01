@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Relative base works both on <user>.github.io/<repo>/ and on a custom domain.
+// Served from the custom domain root (kupalle.ge), so assets live at /.
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [react()],
 })
