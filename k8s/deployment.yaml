@@ -1,0 +1,50 @@
+# Replace <ACCOUNT_ID>, <REGION> and <TAG> before applying.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kupalle
+  labels: { app: kupalle }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: kupalle }
+  template:
+    metadata:
+      labels: { app: kupalle }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+      containers:
+        - name: web
+          image: <ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/kupalle:<TAG>
+          ports:
+            - containerPort: 8080
+          env:
+            - name: TARGET_DATE
+              value: "2027-06-23T00:00:00+04:00"
+            - name: INSTAGRAM_URL
+              value: "https://instagram.com/kupalle"
+            - name: TELEGRAM_URL
+              value: "https://t.me/kupalle"
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 64Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kupalle
+spec:
+  selector: { app: kupalle }
+  ports:
+    - port: 80
+      targetPort: 8080
