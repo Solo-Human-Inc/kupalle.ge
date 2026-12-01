@@ -4,6 +4,7 @@ const config = {
   targetDate: '2027-06-23T00:00:00+04:00',
   instagramUrl: 'https://instagram.com/kupalle.ge/',
   telegramUrl: 'https://t.me/kupalle_fest',
+  email: 'hello@kupalle.ge',
 }
 
 const asset = (name) => import.meta.env.BASE_URL + name
@@ -53,6 +54,15 @@ function TelegramIcon() {
   )
 }
 
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="m3.8 6.5 8.2 6.3 8.2-6.3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export default function App() {
   const [t, setT] = useState(getRemaining)
 
@@ -94,6 +104,10 @@ export default function App() {
         <a href={config.telegramUrl} target="_blank" rel="noopener noreferrer">
           <TelegramIcon />
           <span>Telegram</span>
+        </a>
+        <a href={`mailto:${config.email}`}>
+          <MailIcon />
+          <span>{config.email}</span>
         </a>
       </nav>
     </main>
