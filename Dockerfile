@@ -13,7 +13,7 @@ COPY docker/40-runtime-config.sh /docker-entrypoint.d/40-runtime-config.sh
 COPY --from=build --chown=101:101 /app/dist /usr/share/nginx/html
 
 ENV TARGET_DATE="2027-06-23T00:00:00+04:00" \
-    INSTAGRAM_URL="https://instagram.com/kupalle" \
-    TELEGRAM_URL="https://t.me/kupalle"
+    INSTAGRAM_URL="https://instagram.com/kupalle.ge/" \
+    TELEGRAM_URL="https://t.me/kupalle_fest"
 
 EXPOSE 8080

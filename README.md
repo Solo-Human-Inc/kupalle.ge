@@ -18,7 +18,7 @@ Edit the image in `k8s/deployment.yaml`, then `kubectl apply -f k8s/`.
 | Var | Default |
 |---|---|
 | `TARGET_DATE` | `2027-06-23T00:00:00+04:00` |
-| `INSTAGRAM_URL` | `https://instagram.com/kupalle` |
-| `TELEGRAM_URL` | `https://t.me/kupalle` |
+| `INSTAGRAM_URL` | `https://instagram.com/kupalle.ge/` |
+| `TELEGRAM_URL` | `https://t.me/kupalle_fest` |
 
 Health check: `GET /healthz`.

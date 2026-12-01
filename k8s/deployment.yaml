@@ -24,9 +24,9 @@ spec:
             - name: TARGET_DATE
               value: "2027-06-23T00:00:00+04:00"
             - name: INSTAGRAM_URL
-              value: "https://instagram.com/kupalle"
+              value: "https://instagram.com/kupalle.ge/"
             - name: TELEGRAM_URL
-              value: "https://t.me/kupalle"
+              value: "https://t.me/kupalle_fest"
           readinessProbe:
             httpGet: { path: /healthz, port: 8080 }
             periodSeconds: 10

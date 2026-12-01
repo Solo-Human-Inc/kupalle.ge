@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 
 const config = {
   targetDate: '2027-06-23T00:00:00+04:00',
-  instagramUrl: 'https://instagram.com/kupalle',
-  telegramUrl: 'https://t.me/kupalle',
+  instagramUrl: 'https://instagram.com/kupalle.ge/',
+  telegramUrl: 'https://t.me/kupalle_fest',
   ...(window.__CONFIG__ || {}),
 }
 
