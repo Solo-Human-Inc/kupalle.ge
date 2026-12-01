@@ -1,24 +1,14 @@
 # KUPALLE
 
-Countdown landing page (React + Vite), served by non-root nginx on port 8080.
+Countdown landing page (React + Vite), hosted on GitHub Pages.
 
 ## Local dev
-    npm install && npm run dev
+    npm install
+    npm run dev       # http://localhost:5173
 
-## Docker
-    make run                     # build + run on http://localhost:8080
+## Deploy
+Every push to `main` builds and deploys via `.github/workflows/deploy.yml`.
+One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
 
-## Push to AWS ECR (multi-arch amd64/arm64)
-    make push AWS_REGION=eu-central-1 TAG=v1
-
-## Deploy to EKS
-Edit the image in `k8s/deployment.yaml`, then `kubectl apply -f k8s/`.
-
-## Runtime config (env vars, no rebuild needed)
-| Var | Default |
-|---|---|
-| `TARGET_DATE` | `2027-06-23T00:00:00+04:00` |
-| `INSTAGRAM_URL` | `https://instagram.com/kupalle.ge/` |
-| `TELEGRAM_URL` | `https://t.me/kupalle_fest` |
-
-Health check: `GET /healthz`.
+## Config
+Target date and social links are at the top of `src/App.jsx`.

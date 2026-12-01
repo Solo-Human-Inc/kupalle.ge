@@ -4,8 +4,9 @@ const config = {
   targetDate: '2027-06-23T00:00:00+04:00',
   instagramUrl: 'https://instagram.com/kupalle.ge/',
   telegramUrl: 'https://t.me/kupalle_fest',
-  ...(window.__CONFIG__ || {}),
 }
+
+const asset = (name) => import.meta.env.BASE_URL + name
 
 const TARGET = new Date(config.targetDate).getTime()
 
@@ -64,9 +65,9 @@ export default function App() {
     <main className="page">
       <div className="glow" aria-hidden="true" />
 
-      <img className="symbol" src="/symbol.png" alt="" />
+      <img className="symbol" src={asset('symbol.png')} alt="" />
       <h1 className="wordmark">
-        <img src="/wordmark.png" alt="KUPALLE" />
+        <img src={asset('wordmark.png')} alt="KUPALLE" />
       </h1>
 
       <p className="when">June — July 2027</p>
